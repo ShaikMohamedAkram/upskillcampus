@@ -1,0 +1,37 @@
+# Food Delivery App - Project Resume Information
+###    "I am ready to resume development of the Food Delivery App. Please
+  read the resume.txt file in the project root to understand the
+  current progress and pending tasks. Specifically, help me set up
+  the MySQL JDBC driver in the lib/ directory so we can resolve the
+  database connectivity issue, and then proceed with implementing the
+  Menu Item creation functionality."
+## Status:
+Version 1 (Foundation) in progress.
+
+## Implemented Components:
+- **Project Structure:** Standard Java web application directories (src/main/java/..., src/main/webapp/...).
+- **Models:**
+    - User.java
+    - Restaurant.java
+    - MenuItem.java
+- **Database:**
+    - Schema created (`database.sql`).
+- **DAOs:**
+    - DBConnection.java (Connection to MySQL - NOTE: Needs JDBC Driver configured).
+    - UserDAO.java
+    - RestaurantDAO.java
+- **Controllers:**
+    - RegisterServlet.java
+    - AddRestaurantServlet.java
+- **Frontend:**
+    - signup.html
+    - restaurantDashboard.html
+    - css/style.css
+    - js/script.js
+
+## Pending Tasks (Next Session):
+1. **Infrastructure:** Download and configure the MySQL JDBC Driver (`mysql-connector-java.jar`) in the `lib/` directory to fix the connectivity error.
+2. **Features:**
+    - Implement Menu Item creation (UI + Servlet).
+    - Implement Consumer View (Restaurant listing + menu display).
+3. **Validation:** Run tests after JDBC driver setup.
