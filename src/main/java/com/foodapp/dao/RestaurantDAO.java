@@ -29,4 +29,43 @@ public class RestaurantDAO {
             ps.executeUpdate();
         } catch (SQLException e) { e.printStackTrace(); }
     }
+
+    public List<Restaurant> getAllRestaurants() {
+        List<Restaurant> list = new ArrayList<>();
+        String query = "SELECT * FROM restaurants";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(query);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Restaurant r = new Restaurant();
+                r.setId(rs.getInt("id"));
+                r.setName(rs.getString("name"));
+                r.setAddress(rs.getString("address"));
+                r.setOwnerId(rs.getInt("owner_id"));
+                list.add(r);
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+        return list;
+    }
+
+    public List<MenuItem> getMenuItemsByRestaurant(int restaurantId) {
+        List<MenuItem> list = new ArrayList<>();
+        String query = "SELECT * FROM menu_items WHERE restaurant_id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setInt(1, restaurantId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    MenuItem item = new MenuItem();
+                    item.setId(rs.getInt("id"));
+                    item.setRestaurantId(rs.getInt("restaurant_id"));
+                    item.setName(rs.getString("name"));
+                    item.setDescription(rs.getString("description"));
+                    item.setPrice(rs.getDouble("price"));
+                    list.add(item);
+                }
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+        return list;
+    }
 }

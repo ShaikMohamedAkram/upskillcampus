@@ -2,22 +2,45 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Sign Up - Food App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join FoodieExpress - Sign Up</title>
     <link rel="stylesheet" href="css/style.css">
+    <!-- AlertifyJS CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>
 </head>
 <body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">FoodieExpress</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="listRestaurants">Browse Restaurants</a>
+        </div>
+    </nav>
+
     <div class="container">
-        <h2>Sign Up</h2>
-        <form id="signupForm">
-            <input type="text" placeholder="Username" required>
-            <input type="email" placeholder="Email" required>
-            <input type="password" placeholder="Password" required>
-            <select>
-                <option value="CONSUMER">Consumer</option>
+        <h2>Create Your Account</h2>
+        <p>Join thousands of foodies and restaurant partners!</p>
+        <form id="signupForm" action="register" method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <select name="role" required>
+                <option value="" disabled selected>I am a...</option>
+                <option value="CONSUMER">Hungry Consumer</option>
                 <option value="RESTAURANT">Restaurant Owner</option>
             </select>
-            <button type="submit">Sign Up</button>
+            <button type="submit">Join Now</button>
         </form>
+        <p style="margin-top: 1rem;">Already have an account? <a href="index.html">Login here</a></p>
     </div>
+
+    <footer>
+        &copy; 2026 FoodieExpress. Made with ❤️ for food lovers.
+    </footer>
+
+    <!-- AlertifyJS scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>

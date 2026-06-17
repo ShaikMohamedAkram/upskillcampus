@@ -23,9 +23,13 @@ public class RegisterServlet extends HttpServlet {
         User user = new User(username, password, email, role);
         
         if (userDAO.registerUser(user)) {
-            response.sendRedirect("login.html");
+            if ("RESTAURANT".equalsIgnoreCase(role)) {
+                response.sendRedirect("restaurantDashboard.html");
+            } else {
+                response.sendRedirect("index.html");
+            }
         } else {
-            response.getWriter().println("Registration failed.");
+            response.getWriter().println("Registration failed. Username might already exist.");
         }
     }
 }
