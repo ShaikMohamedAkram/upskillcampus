@@ -23,11 +23,19 @@ public class ListMenuServlet extends HttpServlet {
         
         List<MenuItem> items = restaurantDAO.getMenuItemsByRestaurant(restaurantId);
         
-        out.println("<html><body><h2>Menu</h2><ul>");
+        out.println("<html><head><link rel='stylesheet' href='css/style.css'><script src='js/cart.js'></script></head><body>");
+        out.println("<div class='container'><h2>Menu</h2><div class='card-grid'>");
         for (MenuItem item : items) {
-            out.println("<li>" + item.getName() + ": $" + item.getPrice() + 
-                        " (" + item.getDescription() + ")</li>");
+            out.println("<div class='card'>");
+            out.println("<h3>" + item.getName() + "</h3>");
+            out.println("<p>" + item.getDescription() + "</p>");
+            out.println("<p><strong>$" + item.getPrice() + "</strong></p>");
+            out.println("<button onclick=\"addToCart({id:" + item.getId() + ", name:'" + item.getName() + "', price:" + item.getPrice() + ", restaurantId:" + restaurantId + ", description:'" + item.getDescription() + "'})\">Add to Cart</button>");
+            out.println("</div>");
         }
-        out.println("</ul><a href='listRestaurants'>Back to Restaurants</a></body></html>");
+        out.println("</div><br><a href='cart.html' class='btn'>View Cart 🛒</a> <a href='listRestaurants' class='btn btn-secondary'>Back to Restaurants</a></div>");
+        out.println("<footer>&copy; 2026 FoodieExpress</footer>");
+        out.println("<script src='https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js'></script>");
+        out.println("</body></html>");
     }
 }

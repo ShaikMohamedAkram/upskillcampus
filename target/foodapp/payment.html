@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment - FoodieExpress</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">FoodieExpress</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cart.html">Back to Cart</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>💳 Secure Payment</h2>
+        <p>Complete your order by choosing a payment method.</p>
+        
+        <form id="paymentForm" action="placeOrder" method="POST">
+            <div class="card">
+                <h3>Payment Details</h3>
+                <input type="text" name="cardName" placeholder="Name on Card" required>
+                <input type="text" name="cardNumber" placeholder="Card Number" required>
+                <div style="display: flex; gap: 1rem;">
+                    <input type="text" name="expiry" placeholder="MM/YY" required>
+                    <input type="text" name="cvv" placeholder="CVV" required>
+                </div>
+            </div>
+
+            <div style="margin: 1.5rem 0;">
+                <label>
+                    <input type="radio" name="paymentMethod" value="CARD" checked> Credit/Debit Card
+                </label><br>
+                <label>
+                    <input type="radio" name="paymentMethod" value="CASH"> Cash on Delivery
+                </label>
+            </div>
+
+            <input type="hidden" name="totalAmount" id="totalAmount">
+            <input type="hidden" name="restaurantId" id="restaurantId">
+            <input type="hidden" name="cartItems" id="cartItems">
+
+            <button type="submit" class="btn">Pay Now & Place Order</button>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+</html>

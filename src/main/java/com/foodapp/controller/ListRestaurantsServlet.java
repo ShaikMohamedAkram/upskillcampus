@@ -22,11 +22,25 @@ public class ListRestaurantsServlet extends HttpServlet {
         
         List<Restaurant> restaurants = restaurantDAO.getAllRestaurants();
         
-        out.println("<html><body><h2>Nearby Restaurants</h2><ul>");
-        for (Restaurant r : restaurants) {
-            out.println("<li>" + r.getName() + " - " + r.getAddress() + 
-                        " <a href='menu?restaurantId=" + r.getId() + "'>View Menu</a></li>");
+        out.println("<html><head><link rel='stylesheet' href='css/style.css'><title>Browse Restaurants - FoodieExpress</title></head><body>");
+        out.println("<nav class='navbar'><a href='index.html' class='logo'>FoodieExpress</a><div class='nav-links'><a href='index.html'>Home</a></div></nav>");
+        out.println("<div class='container'>");
+        out.println("<h2>Nearby Restaurants</h2>");
+        out.println("<div class='card-grid'>");
+        
+        if (restaurants.isEmpty()) {
+            out.println("<p>No restaurants available at the moment.</p>");
+        } else {
+            for (Restaurant r : restaurants) {
+                out.println("<div class='card'>");
+                out.println("<h3>" + r.getName() + "</h3>");
+                out.println("<p>" + r.getAddress() + "</p>");
+                out.println("<a href='menu?restaurantId=" + r.getId() + "' class='btn'>View Menu</a>");
+                out.println("</div>");
+            }
         }
-        out.println("</ul><a href='index.html'>Back to Home</a></body></html>");
+        out.println("</div><br><a href='index.html' class='btn btn-secondary'>Back to Home</a></div>");
+        out.println("<footer>&copy; 2026 FoodieExpress</footer>");
+        out.println("</body></html>");
     }
 }

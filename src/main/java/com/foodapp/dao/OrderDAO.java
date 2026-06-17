@@ -65,6 +65,19 @@ public class OrderDAO {
         }
     }
 
+    public boolean assignDriver(int orderId, int driverId) {
+        String query = "UPDATE orders SET driver_id = ?, status = 'READY' WHERE id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setInt(1, driverId);
+            ps.setInt(2, orderId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public List<Order> getOrdersByRestaurant(int restaurantId) {
         List<Order> orders = new ArrayList<>();
         String query = "SELECT * FROM orders WHERE restaurant_id = ?";
