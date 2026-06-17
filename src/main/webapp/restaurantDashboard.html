@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Partner Dashboard - FoodieExpress</title>
     <link rel="stylesheet" href="css/style.css">
-    <!-- AlertifyJS CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>
 </head>
@@ -15,25 +14,28 @@
         <div class="nav-links">
             <a href="index.html">Home</a>
             <a href="restaurantDashboard.html">Dashboard</a>
+            <a href="logout">Logout</a>
         </div>
     </nav>
 
-    <div class="container" style="max-width: 1000px;">
+    <div class="container" style="max-width: 1200px;">
         <div class="section">
-            <h2>Manage Your Restaurant</h2>
+            <h2>🏪 Store Management</h2>
             <div class="card-grid">
+                <!-- Restaurant Profile Card -->
                 <div class="card">
-                    <h3>Restaurant Details</h3>
+                    <h3>My Restaurant</h3>
                     <form action="addRestaurant" method="POST">
                         <input type="text" name="name" placeholder="Restaurant Name" required>
                         <input type="text" name="address" placeholder="Address" required>
                         <input type="hidden" name="ownerId" value="1">
-                        <button type="submit">Update/Add Restaurant</button>
+                        <button type="submit">Update Profile</button>
                     </form>
                 </div>
 
+                <!-- Menu Management Card -->
                 <div class="card">
-                    <h3>Add New Dish</h3>
+                    <h3>➕ Add New Dish</h3>
                     <form action="addMenuItem" method="POST">
                         <input type="number" name="restaurantId" placeholder="Restaurant ID" required>
                         <input type="text" name="name" placeholder="Dish Name" required>
@@ -45,12 +47,15 @@
             </div>
         </div>
 
-        <hr style="margin: 3rem 0;">
+        <hr style="margin: 3rem 0; opacity: 0.2;">
 
         <div class="section">
-            <h2>Order Management</h2>
-            <p>Check for new orders and assign delivery drivers.</p>
-            <a href="viewOrders?restaurantId=1" class="btn">View Incoming Orders</a>
+            <h2>📦 Incoming Orders</h2>
+            <p>Manage your live orders and update their status in real-time.</p>
+            <div id="orderList" class="card-grid">
+                <!-- Orders will be injected here as cards via JS -->
+                <p>Fetching orders...</p>
+            </div>
         </div>
     </div>
 
@@ -58,20 +63,83 @@
         &copy; 2026 FoodieExpress Partner Portal.
     </footer>
 
-    <!-- AlertifyJS scripts -->
     <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
-    <script src="js/script.js"></script>
-</body>
-</html>
+    <script>
+        async function fetchOrders() {
+            try {
+                const response = await fetch('getOrders?restaurantId=1'); // Placeholder ID 1
+                const orders = await response.json();
+                const container = document.getElementById('orderList');
+                
+                container.innerHTML = '';
+                if (orders.length === 0) {
+                    container.innerHTML = '<p>No active orders. Time to relax! ☕</p>';
+                    return;
+                }
 
-        <h2>Add Menu Item</h2>
-        <form action="addMenuItem" method="POST">
-            <input type="number" name="restaurantId" placeholder="Restaurant ID" required>
-            <input type="text" name="name" placeholder="Item Name" required>
-            <input type="text" name="description" placeholder="Description" required>
-            <input type="number" step="0.01" name="price" placeholder="Price" required>
-            <button type="submit">Add Menu Item</button>
-        </form>
-    </div>
+                orders.forEach(order => {
+                    container.innerHTML += `
+                        <div class="card">
+                            <h3>Order #${order.id}</h3>
+                            <p>Total Amount: <strong>$${order.totalAmount}</strong></p>
+                            <p>Status: <span class="status-tag" style="color: ${order.status === 'PLACED' ? 'orange' : 'green'}">${order.status}</span></p>
+                            
+                            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 1rem;">
+                                <button onclick="updateStatus(${order.id}, 'PREPARING')" class="btn">Accept Order</button>
+                                <button onclick="promptAssignDriver(${order.id})" class="btn btn-secondary">Assign Driver</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (error) {
+                console.error('Error fetching orders:', error);
+                document.getElementById('orderList').innerHTML = '<p>Error loading orders. Please try again later.</p>';
+            }
+        }
+
+        async function updateStatus(orderId, status) {
+            const formData = new FormData();
+            formData.append('orderId', orderId);
+            formData.append('status', status);
+
+            const response = await fetch('updateOrderStatus', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (response.ok) {
+                alertify.success('Order status updated to ' + status + '!');
+                fetchOrders();
+            } else {
+                alertify.error('Failed to update status.');
+            }
+        }
+
+        function promptAssignDriver(orderId) {
+            const driverId = prompt("Enter Driver ID to assign:");
+            if (driverId) {
+                const formData = new FormData();
+                formData.append('orderId', orderId);
+                formData.append('driverId', driverId);
+                formData.append('action', 'ASSIGN');
+
+                fetch('acceptOrder', {
+                    method: 'POST',
+                    body: formData
+                }).then(res => {
+                    if (res.ok) {
+                        alertify.success('Driver assigned successfully!');
+                        fetchOrders();
+                    } else {
+                        alertify.error('Driver assignment failed.');
+                    }
+                });
+            }
+        }
+
+        window.onload = fetchOrders;
+        // Poll for new orders every 30 seconds
+        setInterval(fetchOrders, 30000);
+    </script>
 </body>
 </html>

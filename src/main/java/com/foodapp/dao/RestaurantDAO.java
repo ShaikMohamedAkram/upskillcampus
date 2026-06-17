@@ -68,4 +68,25 @@ public class RestaurantDAO {
         } catch (SQLException e) { e.printStackTrace(); }
         return list;
     }
+
+    public boolean updateMenuItem(MenuItem item) {
+        String query = "UPDATE menu_items SET name = ?, description = ?, price = ? WHERE id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setString(1, item.getName());
+            ps.setString(2, item.getDescription());
+            ps.setDouble(3, item.getPrice());
+            ps.setInt(4, item.getId());
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) { e.printStackTrace(); return false; }
+    }
+
+    public boolean deleteMenuItem(int id) {
+        String query = "DELETE FROM menu_items WHERE id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) { e.printStackTrace(); return false; }
+    }
 }
