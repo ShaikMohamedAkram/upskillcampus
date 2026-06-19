@@ -1,4 +1,0 @@
-PROJECT_NAME=Food Delivery
-PROBLEM_STATEMENT=The primary goal of this application is to form a bridge between restaurants and consumers. Restaurant owners must be able to sign up and list out their food items along with the price. Users must be able to sign up, view the restaurants nearby and order food items from selected restaurants. Restaurants should accept the order and assign a delivery person to the order. The location of the delivery person and the dynamic ETA of delivery must be displayed to the user who ordered food. The cart and payment page must be unique across the full application.
-INTERNSHIP_ORG=UPSKILL CAMPUS
-DATE=June 19, 2026
