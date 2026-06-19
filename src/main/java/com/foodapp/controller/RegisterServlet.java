@@ -25,7 +25,7 @@ public class RegisterServlet extends HttpServlet {
         if (userDAO.registerUser(user)) {
             response.sendRedirect("login.html");
         } else {
-            response.getWriter().println("Registration failed. Username might already exist.");
+            response.getWriter().println("<script>alert('Registration failed. Username might already exist.'); window.location.href='signup.html';</script>");
         }
     }
 }

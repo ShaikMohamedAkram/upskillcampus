@@ -1,38 +1,37 @@
-# Food Delivery App - Project Resume Information
-###    "I am ready to resume development of the Food Delivery App. Please
-  read the resume.txt file in the project root to understand the
-  current progress and pending tasks. Specifically, help me set up
-  the MySQL JDBC driver in the lib/ directory so we can resolve the
-  database connectivity issue, and then proceed with implementing the
-  Menu Item creation functionality."
-### gemini --resume "3faf8015-a706-4189-ba19-3f901cf11fb8"                           
-## Status:
-Version 1 (Foundation) in progress.
+# FoodieExpress - Project Resume Information
 
-## Implemented Components:
-- **Project Structure:** Standard Java web application directories (src/main/java/..., src/main/webapp/...).
-- **Models:**
-    - User.java
-    - Restaurant.java
-    - MenuItem.java
-- **Database:**
-    - Schema created (`database.sql`).
-- **DAOs:**
-    - DBConnection.java (Connection to MySQL - NOTE: Needs JDBC Driver configured).
-    - UserDAO.java
-    - RestaurantDAO.java
-- **Controllers:**
-    - RegisterServlet.java
-    - AddRestaurantServlet.java
-- **Frontend:**
-    - signup.html
-    - restaurantDashboard.html
-    - css/style.css
-    - js/script.js
+## Current Status:
+Version 2 (Order & Dashboard) and UI/UX Polishing nearly complete.
+The project is now a fully functional prototype deployed on Apache Tomcat.
 
-## Pending Tasks (Next Session):
-1. **Infrastructure:** Download and configure the MySQL JDBC Driver (`mysql-connector-java.jar`) in the `lib/` directory to fix the connectivity error.
+## Implemented Features:
+- **Authentication & Sessions:**
+    - Role-based Signup and Login.
+    - Role-specific redirection (Owners to Dashboard, Consumers to Restaurant List).
+    - Session-based Logout.
+- **Restaurant Management (Owner):**
+    - Profile management (Restaurant name, address).
+    - Full CRUD for Menu Items (Create, Read, Update, Delete) using AJAX/JSON.
+    - Dynamic Order Management Dashboard (Accept orders, Assign drivers).
+- **Consumer Journey:**
+    - Professional Card-based Restaurant and Menu listings.
+    - Functional Cart system using `localStorage`.
+    - Secure Payment interface and Order placement pipeline.
+    - Live Order Tracking simulation with dynamic ETA and status updates.
+- **Technical Infrastructure:**
+    - Maven project structure for dependency management.
+    - MySQL database with relational tables (`users`, `restaurants`, `menu_items`, `orders`, `order_items`, `drivers`).
+    - Apache Tomcat 10 deployment.
+    - Modern UI with CSS Variables, Responsive Grid, and AlertifyJS notifications.
+
+## Technical Debt & Pending Tasks:
+1. **Infrastructure:** Final verification of all JDBC connections and Tomcat deployment stability.
 2. **Features:**
-    - Implement Menu Item creation (UI + Servlet).
-    - Implement Consumer View (Restaurant listing + menu display).
-3. **Validation:** Run tests after JDBC driver setup.
+    - Implement a "User Profile" page for consumers to view their order history.
+    - Implement real driver selection logic (replacing placeholder Driver IDs).
+3. **Security:** Implement password hashing (bcrypt) for the `UserDAO`.
+4. **Validation:** Perform a full end-to-end regression test of the "Order $ightarrow$ Accept $ightarrow$ Assign $ightarrow$ Track" flow.
+
+## Next Session Starting Point:
+- Verify the `GetMenu` and `UpdateMenuItem` AJAX calls in the Restaurant Dashboard.
+- Begin implementing the User Order History profile page.

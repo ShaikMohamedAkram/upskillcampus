@@ -10,7 +10,7 @@ public class OrderDAO {
     public int placeOrder(Order order, List<OrderItem> items) {
         String orderQuery = "INSERT INTO orders (user_id, restaurant_id, total_amount, status) VALUES (?, ?, ?, ?)";
         String itemQuery = "INSERT INTO order_items (order_id, menu_item_id, quantity, price) VALUES (?, ?, ?, ?)";
-        
+
         try (Connection conn = DBConnection.getConnection()) {
             conn.setAutoCommit(false);
             try {
@@ -22,7 +22,7 @@ public class OrderDAO {
                     psOrder.setDouble(3, order.getTotalAmount());
                     psOrder.setString(4, order.getStatus());
                     psOrder.executeUpdate();
-                    
+
                     ResultSet rs = psOrder.getGeneratedKeys();
                     if (rs.next()) {
                         orderId = rs.getInt(1);
@@ -39,7 +39,7 @@ public class OrderDAO {
                         psItem.executeUpdate();
                     }
                 }
-                
+
                 conn.commit();
                 return orderId;
             } catch (SQLException e) {
@@ -98,4 +98,27 @@ public class OrderDAO {
         } catch (SQLException e) { e.printStackTrace(); }
         return orders;
     }
-}
+
+    public List<Order> getOrdersByUserId(int userId) {
+        List<Order> orders = new ArrayList<>();
+        String query = "SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setInt(1, userId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Order o = new Order();
+                    o.setId(rs.getInt("id"));
+                    o.setUserId(rs.getInt("user_id"));
+                    o.setRestaurantId(rs.getInt("restaurant_id"));
+                    o.setTotalAmount(rs.getDouble("total_amount"));
+                    o.setStatus(rs.getString("status"));
+                    orders.add(o);
+                }
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+        return orders;
+    }
+    }
+
+

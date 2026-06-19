@@ -36,14 +36,21 @@
                 <!-- Menu Management Card -->
                 <div class="card">
                     <h3>➕ Add New Dish</h3>
-                    <form action="addMenuItem" method="POST">
+                    <form id="addMenuItemForm">
                         <input type="number" name="restaurantId" placeholder="Restaurant ID" required>
                         <input type="text" name="name" placeholder="Dish Name" required>
                         <input type="text" name="description" placeholder="Description" required>
                         <input type="number" step="0.01" name="price" placeholder="Price ($)" required>
-                        <button type="submit">Add to Menu</button>
+                        <button type="button" onclick="handleAddNewItem(event)">Add to Menu</button>
                     </form>
                 </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🍴 Menu Management</h2>
+            <div id="menuList" class="card-grid">
+                <p>Loading menu...</p>
             </div>
         </div>
 
@@ -65,6 +72,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
     <script>
+        // --- Order Management ---
         async function fetchOrders() {
             try {
                 const response = await fetch('getOrders?restaurantId=1'); // Placeholder ID 1
@@ -137,7 +145,133 @@
             }
         }
 
-        window.onload = fetchOrders;
+        // --- Menu Management ---
+        async function fetchMenu() {
+            try {
+                const response = await fetch('getMenu?restaurantId=1'); // Placeholder ID 1
+                const menuItems = await response.json();
+                renderMenu(menuItems);
+            } catch (error) {
+                console.error('Error fetching menu:', error);
+                document.getElementById('menuList').innerHTML = '<p>Error loading menu. Please try again later.</p>';
+            }
+        }
+
+        function renderMenu(items) {
+            const container = document.getElementById('menuList');
+            container.innerHTML = '';
+
+            if (items.length === 0) {
+                container.innerHTML = '<p>No items in your menu. Add your first delicious dish! 🍲</p>';
+                return;
+            }
+
+            items.forEach(item => {
+                container.innerHTML += `
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <h3>${item.name}</h3>
+                            <span class="price">$${item.price.toFixed(2)}</span>
+                        </div>
+                        <p>${item.description}</p>
+                        <div style="display: flex; gap: 10px; margin-top: 1rem;">
+                            <button onclick="handleUpdateItem(${item.id})" class="btn btn-secondary" style="flex: 1;">Edit</button>
+                            <button onclick="handleDeleteItem(${item.id})" class="btn" style="flex: 1; background: #ff4757; color: white;">Delete</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        async function handleAddNewItem(event) {
+            event.preventDefault();
+            const form = document.getElementById('addMenuItemForm');
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('addMenuItem', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    alertify.success('New dish added to menu! 🍳');
+                    form.reset();
+                    fetchMenu();
+                } else {
+                    alertify.error('Failed to add new dish.');
+                }
+            } catch (error) {
+                console.error('Error adding menu item:', error);
+                alertify.error('Error connecting to server.');
+            }
+        }
+
+        async function handleUpdateItem(itemId) {
+            // For simplicity in this prototype, we use prompts for editing.
+            // A real application would use a modal with a form.
+            const name = prompt("Enter new dish name:");
+            if (name === null) return;
+            const description = prompt("Enter new description:");
+            if (description === null) return;
+            const price = prompt("Enter new price:");
+            if (price === null) return;
+
+            const formData = new FormData();
+            formData.append('id', itemId);
+            formData.append('name', name);
+            formData.append('description', description);
+            formData.append('price', price);
+
+            try {
+                const response = await fetch('updateMenuItem', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    alertify.success('Menu item updated successfully!');
+                    fetchMenu();
+                } else {
+                    alertify.error('Failed to update menu item.');
+                }
+            } catch (error) {
+                console.error('Error updating menu item:', error);
+                alertify.error('Error connecting to server.');
+            }
+        }
+
+        async function handleDeleteItem(itemId) {
+            if (!confirm('Are you sure you want to delete this item? This action cannot be undone.')) {
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('id', itemId);
+
+            try {
+                const response = await fetch('deleteMenuItem', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    alertify.warning('Item removed from menu.');
+                    fetchMenu();
+                } else {
+                    alertify.error('Failed to delete item.');
+                }
+            } catch (error) {
+                console.error('Error deleting menu item:', error);
+                alertify.error('Error connecting to server.');
+            }
+        }
+
+        window.onload = () => {
+            fetchOrders();
+            fetchMenu();
+        };
+        
         // Poll for new orders every 30 seconds
         setInterval(fetchOrders, 30000);
     </script>

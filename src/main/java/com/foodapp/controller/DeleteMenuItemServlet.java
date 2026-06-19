@@ -16,8 +16,11 @@ public class DeleteMenuItemServlet extends HttpServlet {
             throws ServletException, IOException {
         int id = Integer.parseInt(request.getParameter("id"));
         
-        // Assuming RestaurantDAO has a deleteMenuItem method
-        // For now, I will add it to RestaurantDAO in the next step
-        response.getWriter().println("SUCCESS");
+        if (restaurantDAO.deleteMenuItem(id)) {
+            response.getWriter().println("SUCCESS");
+        } else {
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            response.getWriter().println("FAILURE");
+        }
     }
 }
